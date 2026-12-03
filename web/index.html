@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Tổng Hợp Mã Hóa & Giải Mã (Cryptography Suite)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+
+    <!-- ================= BACKGROUND ANIMATIONS & PARTICLES ================= -->
+    <div class="bg-animation-container">
+        <div class="bg-cyber-grid"></div>
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div class="ambient-orb orb-4"></div>
+        <canvas id="cryptoCanvas"></canvas>
+    </div>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">🛡️</div>
+            <div class="brand-text">
+                <h2>CRYPTO SUITE</h2>
+                <p>Nền Tảng 11 Hệ Mật Mã</p>
+            </div>
+        </div>
+
+        <nav class="nav-container">
+            <!-- NHÓM 1: MÃ HÓA CỔ ĐIỂN -->
+            <div class="nav-category">
+                <span>🏛️</span>
+                <span>MÃ HÓA CỔ ĐIỂN</span>
+            </div>
+            
+            <a href="#" class="nav-item active" data-algo="caesar">
+                <span class="algo-icon-badge icon-caesar">🏛️</span>
+                <span class="algo-name">1. Caesar Cipher</span>
+                <span class="algo-badge">Shift</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="vigenere">
+                <span class="algo-icon-badge icon-vigenere">🔠</span>
+                <span class="algo-name">2. Vigenère Cipher</span>
+                <span class="algo-badge">Poly</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="affine">
+                <span class="algo-icon-badge icon-affine">📐</span>
+                <span class="algo-name">3. Affine Cipher</span>
+                <span class="algo-badge">Linear</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="hill">
+                <span class="algo-icon-badge icon-hill">🧮</span>
+                <span class="algo-name">4. Hill Cipher</span>
+                <span class="algo-badge">Matrix</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="playfair">
+                <span class="algo-icon-badge icon-playfair">🎲</span>
+                <span class="algo-name">5. Playfair Cipher</span>
+                <span class="algo-badge">5x5 Grid</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="hang">
+                <span class="algo-icon-badge icon-hang">📊</span>
+                <span class="algo-name">6. Hệ Mã Hàng</span>
+                <span class="algo-badge">Transposition</span>
+            </a>
+
+            <!-- NHÓM 2: MÃ HÓA KHỐI HIỆN ĐẠI -->
+            <div class="nav-category">
+                <span>⚙️</span>
+                <span>MÃ HÓA KHỐI ĐỐI XỨNG</span>
+            </div>
+
+            <a href="#" class="nav-item" data-algo="des_keygen">
+                <span class="algo-icon-badge icon-deskeygen">🔑</span>
+                <span class="algo-name">7. DES - Sinh Khóa Con</span>
+                <span class="algo-badge">16 Keys</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="des_full">
+                <span class="algo-icon-badge icon-desfull">🛡️</span>
+                <span class="algo-name">8. DES - Toàn Diện</span>
+                <span class="algo-badge">Feistel 16</span>
+            </a>
+
+            <!-- NHÓM 3: MÃ HÓA BẤT ĐỐI XỨNG & CHỮ KÝ SỐ -->
+            <div class="nav-category">
+                <span>🔐</span>
+                <span>KHÓA CÔNG KHAI & CHỮ KÝ</span>
+            </div>
+
+            <a href="#" class="nav-item" data-algo="rsa">
+                <span class="algo-icon-badge icon-rsa">🗝️</span>
+                <span class="algo-name">9. RSA - Mã Hóa Cơ Bản</span>
+                <span class="algo-badge">Public Key</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="diffie_hellman">
+                <span class="algo-icon-badge icon-dh">🤝</span>
+                <span class="algo-name">10. Diffie-Hellman</span>
+                <span class="algo-badge">Key Exchange</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="rsa_sig">
+                <span class="algo-icon-badge icon-rsasig">✍️</span>
+                <span class="algo-name">11. RSA - Chữ Ký Số</span>
+                <span class="algo-badge">Verify</span>
+            </a>
+
+            <!-- NHÓM 4: MINI GAME & VÒNG QUAY -->
+            <div class="nav-category" style="background: #ffe4e6; color: #e11d48; border-left-color: #f43f5e;">
+                <span>🎡</span>
+                <span>MINI GAME & TIỆN ÍCH</span>
+            </div>
+
+            <a href="#" class="nav-item" data-algo="wheel">
+                <span class="algo-icon-badge" style="background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);">🎡</span>
+                <span class="algo-name" style="font-weight: 800; color: #be123c;">Vòng Quay Thuật Toán</span>
+                <span class="algo-badge" style="background: #ffe4e6; color: #e11d48; font-weight: 800;">LUCKY SPIN</span>
+            </a>
+
+            <a href="#" class="nav-item" data-algo="decoder">
+                <span class="algo-icon-badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);">🔍</span>
+                <span class="algo-name" style="font-weight: 800; color: #4338ca;">Giải Mã Tổng Hợp</span>
+                <span class="algo-badge" style="background: #ede9fe; color: #6d28d9; font-weight: 800;">AUTO</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>© 2026 Crypto Platform</span>
+            <span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">11 Thuật toán</span>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="main-wrapper">
+        <!-- Topbar Sáng Xanh Sky -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1 id="currentAlgoTitle">1. Caesar Cipher</h1>
+                <span id="currentAlgoBadge" class="pill">Shift Cipher</span>
+            </div>
+            <div class="topbar-actions" style="display: flex; align-items: center; gap: 12px;">
+                <button id="toggleBgEffectBtn" class="effect-toggle-btn" onclick="toggleBackgroundAnimation()" title="Bật/Tắt hiệu ứng động hậu cảnh">
+                    <span class="pulse-dot"></span>
+                    <span id="bgEffectStatusText">Hiệu Ứng Nền: Bật</span>
+                </button>
+                <div class="topbar-badge-tech">
+                    <span>⚡</span>
+                    <span>Tính toán thời gian thực</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Body -->
+        <main class="content-body">
+
+            <!-- ========================================================= -->
+            <!-- 1. TAB CAESAR -->
+            <!-- ========================================================= -->
+            <div id="pane-caesar" class="tab-pane active">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🏛️</span> Mã Hóa Dịch Vòng Caesar (Caesar Shift Cipher)</h3>
+                        <p>Thay thế từng chữ cái trong bảng chữ cái bằng chữ cái cách nó K vị trí theo modulo 26. Giữ nguyên chữ hoa, chữ thường và các ký tự đặc biệt.</p>
+                        <div class="algo-formula">Mã hóa: C = (P + K) mod 26  |  Giải mã: P = (C - K) mod 26</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Caesar</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_caesar" style="display:none;" onchange="handleFileSelect(event, 'caesar_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_caesar')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('caesar_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào (Plaintext / Ciphertext):</label>
+                                <textarea id="caesar_in" class="form-control" rows="4" placeholder="Nhập văn bản cần xử lý...">HELLO WORLD CAESAR CIPHER</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Hệ số dời K (Số nguyên):</label>
+                                <input type="number" id="caesar_k" class="form-control" value="3" style="max-width: 160px;">
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runCaesar(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runCaesar(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('caesar_in', 'caesar_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('caesar_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('caesar_out').value, 'caesar_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="caesar_out" class="form-control" rows="4" readonly placeholder="Kết quả sẽ hiển thị ở đây..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Phải: Phân tích -->
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // CAESAR_ANALYSIS</span>
+                        </div>
+                        <div id="caesar_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem phân tích toán học chi tiết...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. TAB VIGENÈRE -->
+            <!-- ========================================================= -->
+            <div id="pane-vigenere" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🔠</span> Mã Hóa Vigenère Đa Bảng (Vigenère Cipher Z26)</h3>
+                        <p>Sử dụng một từ khóa lặp lại để thay đổi độ dịch K cho từng ký tự trong văn bản. Hỗ trợ nhập khóa dưới dạng từ chữ cái hoặc dãy số cách nhau khoảng trắng.</p>
+                        <div class="algo-formula">C_i = (P_i + K_i) mod 26  |  P_i = (C_i - K_i) mod 26</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Vigenère</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_vigenere" style="display:none;" onchange="handleFileSelect(event, 'vigenere_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_vigenere')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('vigenere_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào:</label>
+                                <textarea id="vigenere_in" class="form-control" rows="4" placeholder="Nhập văn bản...">ATTACK AT DAWN</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Khóa K (Từ khóa chữ cái hoặc dãy số, ví dụ: CIPHER hoặc 2 8 15):</label>
+                                <input type="text" id="vigenere_k" class="form-control" value="CIPHER">
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runVigenere(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runVigenere(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('vigenere_in', 'vigenere_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('vigenere_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('vigenere_out').value, 'vigenere_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="vigenere_out" class="form-control" rows="4" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // VIGENERE_ANALYSIS</span>
+                        </div>
+                        <div id="vigenere_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem phân tích...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. TAB AFFINE -->
+            <!-- ========================================================= -->
+            <div id="pane-affine" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>📐</span> Hệ Mã Hóa Tuyến Tính Affine (Affine Cipher)</h3>
+                        <p>Hệ mã biến đổi tuyến tính kết hợp phép nhân và phép cộng modulo 26. Điều kiện bắt buộc là gcd(a, 26) = 1 để tồn tại phần tử nghịch đảo a^-1.</p>
+                        <div class="algo-formula">Mã hóa: C = (a*P + b) mod 26  |  Giải mã: P = a^-1 * (C - b) mod 26</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Affine</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_affine" style="display:none;" onchange="handleFileSelect(event, 'affine_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_affine')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('affine_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào:</label>
+                                <textarea id="affine_in" class="form-control" rows="4" placeholder="Nhập văn bản...">AFFINE CIPHER ENCRYPTION</textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">Hệ số a (ƯCLN(a, 26) = 1):</label>
+                                    <input type="number" id="affine_a" class="form-control" value="7">
+                                    <span style="font-size: 11.5px; color: var(--sky-700); font-weight: 600;">Hợp lệ: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25</span>
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Hệ số b (Độ dời):</label>
+                                    <input type="number" id="affine_b" class="form-control" value="2">
+                                </div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runAffine(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runAffine(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('affine_in', 'affine_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('affine_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('affine_out').value, 'affine_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="affine_out" class="form-control" rows="4" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // AFFINE_ANALYSIS</span>
+                        </div>
+                        <div id="affine_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem phân tích...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 4. TAB HILL -->
+            <!-- ========================================================= -->
+            <div id="pane-hill" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🧮</span> Mã Hóa Khối Ma Trận Hill (Hill Cipher nxn)</h3>
+                        <p>Mã hóa từng khối m ký tự bằng phép nhân ma trận khả nghịch K kích thước m x m trên Z26. Tự động tính ma trận nghịch đảo K^-1.</p>
+                        <div class="algo-formula">C = P * K mod 26  |  P = C * K^-1 mod 26</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Hill</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_hill" style="display:none;" onchange="handleFileSelect(event, 'hill_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_hill')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('hill_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào (Chỉ lấy chữ cái A-Z, tự động bù 'X'):</label>
+                                <textarea id="hill_in" class="form-control" rows="3" placeholder="Nhập văn bản...">ACT</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Cấp ma trận khóa K (nxn):</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="number" id="hill_n" class="form-control" value="2" min="2" max="6" style="width: 80px;">
+                                    <button class="btn btn-secondary" onclick="updateHillSize()">Tạo Lưới</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('hill_n').value=2; updateHillSize();">Mẫu 2x2</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('hill_n').value=3; updateHillSize();">Mẫu 3x3</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Ma trận khóa K:</label>
+                                <div class="matrix-grid-container">
+                                    <div id="hill_matrix_grid" class="matrix-grid"></div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runHill(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runHill(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('hill_in', 'hill_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('hill_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('hill_out').value, 'hill_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="hill_out" class="form-control" rows="3" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // HILL_MATRIX_ANALYSIS</span>
+                        </div>
+                        <div id="hill_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem chi tiết định thức Det(K), ma trận nghịch đảo và các khối nhân...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 5. TAB PLAYFAIR -->
+            <!-- ========================================================= -->
+            <div id="pane-playfair" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🎲</span> Mã Hóa Cặp Ký Tự Playfair (5x5 Grid)</h3>
+                        <p>Mã hóa từng cặp 2 chữ cái bằng bảng ma trận 5x5 tạo từ từ khóa. Quy ước gộp 'I' và 'J', chèn chữ 'X' nếu cặp ký tự trùng hoặc độ dài lẻ.</p>
+                        <div class="algo-formula">Cùng hàng: Dịch phải  |  Cùng cột: Dịch xuống  |  Hình chữ nhật: Đổi góc chéo</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Playfair</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_playfair" style="display:none;" onchange="handleFileSelect(event, 'playfair_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_playfair')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('playfair_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào:</label>
+                                <textarea id="playfair_in" class="form-control" rows="3" placeholder="Nhập văn bản...">INSTRUMENTS</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Từ khóa K (Keyword - VD: MINH hoặc MONARCHY):</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="text" id="playfair_k" class="form-control" value="MINH">
+                                    <button class="btn btn-secondary" onclick="refreshPlayfairMatrix()">Cập Nhật Bảng</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Bảng ma trận Playfair 5x5 trực quan:</label>
+                                <div id="playfair_board" class="playfair-board"></div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runPlayfair(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runPlayfair(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('playfair_in', 'playfair_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('playfair_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('playfair_out').value, 'playfair_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="playfair_out" class="form-control" rows="3" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // PLAYFAIR_ANALYSIS</span>
+                        </div>
+                        <div id="playfair_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem chi tiết từng cặp ký tự biến đổi...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 6. TAB HỆ MÃ HÀNG -->
+            <!-- ========================================================= -->
+            <div id="pane-hang" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>📊</span> Hệ Mã Hàng - Hoán Vị Cột (Columnar Transposition)</h3>
+                        <p>Xếp văn bản vào một bảng hình chữ nhật theo từng hàng, sau đó đọc ra theo thứ tự ưu tiên của các cột được xác định bởi dãy số khóa K.</p>
+                        <div class="algo-formula">Khóa K: Dãy số thứ tự hoán vị cột (VD: 3, 6, 2, 1, 5, 4)</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển Hệ Mã Hàng</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_hang" style="display:none;" onchange="handleFileSelect(event, 'hang_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_hang')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('hang_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào:</label>
+                                <textarea id="hang_in" class="form-control" rows="4" placeholder="Nhập văn bản...">WE ARE DISCOVERED FLEE AT ONCE</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Khóa K (Dãy số cách nhau bởi dấu phẩy hoặc khoảng trắng):</label>
+                                <input type="text" id="hang_k" class="form-control" value="3, 6, 2, 1, 5, 4">
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runHang(false)">🔒 MÃ HÓA</button>
+                                <button class="btn btn-primary" onclick="runHang(true)">🔓 GIẢI MÃ</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('hang_in', 'hang_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('hang_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('hang_out').value, 'hang_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="hang_out" class="form-control" rows="4" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // COLUMNAR_TRANSPOSITION</span>
+                        </div>
+                        <div id="hang_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem ma trận cột và luồng hoán vị...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 7. TAB DES KEYGEN -->
+            <!-- ========================================================= -->
+            <div id="pane-des_keygen" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🔑</span> DES - Bước 1: Sinh 16 Khóa Con (DES Key Schedule)</h3>
+                        <p>Từ khóa gốc 64-bit Hex qua bảng hoán vị PC-1 (chọn 56-bit), tách làm hai nửa C0, D0, dịch trái vòng tròn theo bảng SHIFTS qua 16 vòng và áp dụng PC-2 để sinh K1...K16.</p>
+                        <div class="algo-formula">PC-1 (56-bit) -> 16 Rounds Left Shifts (C_i, D_i) -> PC-2 (48-bit K_i)</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Khởi Tạo Khóa Gốc DES</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Khóa K (16 ký tự Hex = 64-bit):</label>
+                                <input type="text" id="des_keygen_k" class="form-control" value="133457799BBCDFF1" maxlength="16" style="font-family: 'JetBrains Mono', monospace; font-weight: bold; font-size: 15px; color: var(--sky-700);">
+                                <span style="font-size: 11.5px; color: var(--text-light); font-weight: 500;">Ví dụ chuẩn: 133457799BBCDFF1 hoặc 0E329232EA6D0D73</span>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-purple" onclick="runDesKeyGen()">⚡ SINH 16 KHÓA CON</button>
+                                <button class="btn btn-secondary" onclick="document.getElementById('des_keygen_k').value='0E329232EA6D0D73'">Đổi Khóa Test 2</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Danh sách 16 khóa con (K1 -> K16):</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('des_keygen_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('des_keygen_out').value, 'des_subkeys.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="des_keygen_out" class="form-control" rows="16" readonly placeholder="16 khóa con sẽ xuất hiện ở đây..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // DES_KEY_SCHEDULE</span>
+                        </div>
+                        <div id="des_keygen_analysis" class="analysis-terminal">Nhấn "SINH 16 KHÓA CON" để xem từng bước dịch bit và chọn lọc PC-2...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 8. TAB DES FULL -->
+            <!-- ========================================================= -->
+            <div id="pane-des_full" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🛡️</span> Mật Mã Khối Tiêu Chuẩn DES (Data Encryption Standard)</h3>
+                        <p>Hệ mật mã khối đối xứng cấu trúc mạng Feistel 16 vòng hoàn chỉnh: Hoán vị khởi đầu IP, 16 vòng Feistel (E-Box, 8 S-Boxes, P-Box), hoán vị kết thúc FP và hỗ trợ UTF-8 / PKCS#7.</p>
+                        <div class="algo-formula">IP -> 16 Rounds Feistel: R_i = L_{i-1} ⊕ F(R_{i-1}, K_i) -> Inverse FP</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Thao Tác DES</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_des" style="display:none;" onchange="handleFileSelect(event, 'des_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_des')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('des_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào (Text khi mã hóa, Hex khi giải mã):</label>
+                                <textarea id="des_in" class="form-control" rows="4" placeholder="Nhập văn bản cần mã hóa hoặc chuỗi Hex cần giải mã...">AN TOAN THONG TIN</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Khóa K (16 ký tự Hex = 64-bit):</label>
+                                <input type="text" id="des_k" class="form-control" value="133457799BBCDFF1" maxlength="16" style="font-family: 'JetBrains Mono', monospace; font-weight: bold; color: var(--sky-700);">
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runDesFull(false)">🔒 MÃ HÓA (Ra Hex)</button>
+                                <button class="btn btn-primary" onclick="runDesFull(true)">🔓 GIẢI MÃ (Từ Hex)</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('des_in', 'des_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('des_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('des_out').value, 'des_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="des_out" class="form-control" rows="4" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // DES_FEISTEL_TRACE</span>
+                        </div>
+                        <div style="padding: 12px 16px 0 16px; background: #ffffff;">
+                            <div class="subtabs">
+                                <button id="btn_des_key" class="subtab-btn" onclick="switchDesTab('KEY')">1. Khóa Con</button>
+                                <button id="btn_des_ip" class="subtab-btn" onclick="switchDesTab('IP')">2. Khởi Đầu IP</button>
+                                <button id="btn_des_rounds" class="subtab-btn active" onclick="switchDesTab('ROUNDS')">3. 16 Vòng Feistel</button>
+                                <button id="btn_des_fp" class="subtab-btn" onclick="switchDesTab('FP')">4. Kết Thúc FP</button>
+                            </div>
+                        </div>
+                        <div id="des_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem phân tích chi tiết...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 9. TAB RSA -->
+            <!-- ========================================================= -->
+            <div id="pane-rsa" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🗝️</span> Hệ Mật Mã Bất Đối Xứng RSA (RSA Encryption & Decryption)</h3>
+                        <p>Dựa trên tính khó của bài toán phân tích thừa số nguyên tố lớn. Tạo cặp khóa công khai KU = {e, n} và khóa riêng KR = {d, n} qua thuật toán Euclid mở rộng.</p>
+                        <div class="algo-formula">n = p*q, phi = (p-1)*(q-1)  |  C = M^e mod n  |  M = C^d mod n</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Bảng Điều Khiển RSA</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_rsa" style="display:none;" onchange="handleFileSelect(event, 'rsa_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_rsa')">📂 Chọn File</button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('rsa_in').value=''">🧹 Xóa</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Văn bản đầu vào (Text khi mã hóa, dãy số cách nhau khoảng trắng khi giải mã):</label>
+                                <textarea id="rsa_in" class="form-control" rows="3" placeholder="Nhập văn bản...">HELLO</textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">Số nguyên tố p:</label>
+                                    <input type="number" id="rsa_p" class="form-control" value="61">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Số nguyên tố q:</label>
+                                    <input type="number" id="rsa_q" class="form-control" value="67">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Khóa e (gcd(e, phi)=1):</label>
+                                    <input type="number" id="rsa_e" class="form-control" value="17">
+                                </div>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <button class="btn btn-secondary btn-sm" onclick="generateRandomPrimesRsa()">🎲 Gợi ý p, q nguyên tố ngẫu nhiên</button>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runRsa(false)">🔒 MÃ HÓA (Ra Dãy Số)</button>
+                                <button class="btn btn-primary" onclick="runRsa(true)">🔓 GIẢI MÃ (Từ Dãy Số)</button>
+                                <button class="btn btn-secondary" onclick="swapInputOutput('rsa_in', 'rsa_out')">🔄 ĐỔI ĐẦU VÀO</button>
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Kết quả xử lý:</label>
+                                    <div class="card-tools">
+                                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard(document.getElementById('rsa_out').value)">📋 Sao chép</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('rsa_out').value, 'rsa_result.txt')">💾 Lưu File</button>
+                                    </div>
+                                </div>
+                                <textarea id="rsa_out" class="form-control" rows="3" readonly placeholder="Kết quả..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // RSA_MATHEMATICS</span>
+                        </div>
+                        <div style="padding: 12px 16px 0 16px; background: #ffffff;">
+                            <div class="subtabs">
+                                <button id="btn_rsa_gen" class="subtab-btn active" onclick="switchRsaTab('GEN')">1. Sinh Khóa (p, q, n, d)</button>
+                                <button id="btn_rsa_enc" class="subtab-btn" onclick="switchRsaTab('ENC')">2. Mã Hóa C=M^e mod n</button>
+                                <button id="btn_rsa_dec" class="subtab-btn" onclick="switchRsaTab('DEC')">3. Giải Mã M=C^d mod n</button>
+                            </div>
+                        </div>
+                        <div id="rsa_analysis" class="analysis-terminal">Nhấn MÃ HÓA hoặc GIẢI MÃ để xem phân tích toán học...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 10. TAB DIFFIE-HELLMAN -->
+            <!-- ========================================================= -->
+            <div id="pane-diffie_hellman" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🤝</span> Giao Thức Trao Đổi Khóa Bí Mật Diffie-Hellman</h3>
+                        <p>Cho phép hai bên thỏa thuận và tính ra khóa bí mật phiên chung qua kênh truyền công khai mà không để lộ khóa riêng của mỗi bên.</p>
+                        <div class="algo-formula">Y_A = alpha^X_A mod q  |  Y_B = alpha^X_B mod q  |  K = Y_B^X_A mod q = Y_A^X_B mod q</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Tham Số Trao Đổi Khóa</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">Số nguyên tố công khai q:</label>
+                                    <input type="number" id="dh_q" class="form-control" value="353">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Căn nguyên thủy alpha (primitive root):</label>
+                                    <input type="number" id="dh_alpha" class="form-control" value="3">
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="margin-top: 14px;">
+                                <div class="form-col">
+                                    <label class="form-label">Khóa riêng của Alice (XA &lt; q):</label>
+                                    <input type="number" id="dh_xa" class="form-control" value="97">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Khóa riêng của Bob (XB &lt; q):</label>
+                                    <input type="number" id="dh_xb" class="form-control" value="233">
+                                </div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-purple" onclick="runDiffieHellman()">⚡ TÍNH TOÁN & TRAO ĐỔI KHÓA</button>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">Khóa công khai Alice (YA):</label>
+                                    <input type="text" id="dh_ya" class="form-control" readonly style="font-weight: 800; color: var(--sky-700);">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Khóa công khai Bob (YB):</label>
+                                    <input type="text" id="dh_yb" class="form-control" readonly style="font-weight: 800; color: var(--sky-700);">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label class="form-label">Khóa bí mật chung (Shared Session Key K):</label>
+                                <input type="text" id="dh_k" class="form-control" readonly style="font-weight: 800; font-size: 17px; color: #047857; background: #ecfdf5; border-color: #a7f3d0; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // DIFFIE_HELLMAN_EXCHANGE</span>
+                        </div>
+                        <div style="padding: 12px 16px 0 16px; background: #ffffff;">
+                            <div class="subtabs">
+                                <button id="btn_dh_pub" class="subtab-btn" onclick="switchDhTab('PUB')">1. Tính Khóa Công Khai (YA, YB)</button>
+                                <button id="btn_dh_sec" class="subtab-btn active" onclick="switchDhTab('SEC')">2. Khóa Bí Mật Chung (K)</button>
+                            </div>
+                        </div>
+                        <div id="dh_analysis" class="analysis-terminal">Nhấn "TÍNH TOÁN & TRAO ĐỔI KHÓA" để xem phân tích toán học...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 11. TAB RSA SIGNATURE -->
+            <!-- ========================================================= -->
+            <div id="pane-rsa_sig" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>✍️</span> RSA - Chữ Ký Số & Xác Thực Tính Toàn Vẹn</h3>
+                        <p>Ký thông điệp bằng khóa bí mật người gửi S = M^d mod n. Người nhận sử dụng khóa công khai {e, n} để khôi phục M' = S^e mod n đối chiếu với bản gốc nhằm xác nhận tính toàn vẹn và chống chối bỏ.</p>
+                        <div class="algo-formula">Ký số: S = M^d mod n  |  Xác thực: M' = S^e mod n đối chiếu M</div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><span class="header-dot"></span> 📝 Ký & Xác Thực Chữ Ký</h4>
+                            <div class="card-tools">
+                                <input type="file" id="file_rsasig" style="display:none;" onchange="handleFileSelect(event, 'rsasig_in')">
+                                <button class="btn btn-secondary btn-sm" onclick="triggerFileInput('file_rsasig')">📂 Chọn File</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Khu vực 1: Ký số -->
+                            <h5 style="margin-bottom: 12px; font-weight: 800; color: #0c4a6e; font-size: 14.5px;">1. Bên Ký (Tạo Chữ Ký):</h5>
+                            <div class="form-group">
+                                <label class="form-label">Văn bản cần ký:</label>
+                                <input type="text" id="rsasig_in" class="form-control" value="VIETNAM">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">p:</label>
+                                    <input type="number" id="rsasig_p" class="form-control" value="61">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">q:</label>
+                                    <input type="number" id="rsasig_q" class="form-control" value="67">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">e:</label>
+                                    <input type="number" id="rsasig_e" class="form-control" value="17">
+                                </div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-purple" onclick="runRsaSign()">✍️ TẠO CHỮ KÝ SỐ</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Chữ ký số tạo được (Dãy số S):</label>
+                                <textarea id="rsasig_out" class="form-control" rows="2" readonly></textarea>
+                            </div>
+
+                            <hr style="border: none; border-top: 1.5px dashed #bae6fd; margin: 22px 0;">
+
+                            <!-- Khu vực 2: Xác thực -->
+                            <h5 style="margin-bottom: 12px; font-weight: 800; color: #0c4a6e; font-size: 14.5px;">2. Bên Nhận (Xác Thực Chữ Ký):</h5>
+                            
+                            <div id="rsasig_status_banner" class="status-banner" style="display: none;"></div>
+
+                            <div class="form-group">
+                                <label class="form-label">Văn bản gốc đối chiếu:</label>
+                                <input type="text" id="rsasig_verify_msg" class="form-control" value="VIETNAM">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Chuỗi chữ ký số cần kiểm tra:</label>
+                                <textarea id="rsasig_verify_sig" class="form-control" rows="2" placeholder="Dán chuỗi chữ ký số vào đây..."></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label class="form-label">Khóa công khai e:</label>
+                                    <input type="number" id="rsasig_verify_e" class="form-control" value="17">
+                                </div>
+                                <div class="form-col">
+                                    <label class="form-label">Modulus n:</label>
+                                    <input type="number" id="rsasig_verify_n" class="form-control" value="4087">
+                                </div>
+                            </div>
+
+                            <div class="action-buttons-group">
+                                <button class="btn btn-success" onclick="runRsaVerify()">🛡️ XÁC THỰC CHỮ KÝ SỐ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">TERMINAL // RSA_SIGNATURE_VERIFICATION</span>
+                        </div>
+                        <div id="rsasig_analysis" class="analysis-terminal">Nhấn "TẠO CHỮ KÝ SỐ" hoặc "XÁC THỰC CHỮ KÝ SỐ" để xem các bước tính toán và so khớp...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 12. TAB VÒNG QUAY MAY MẮN (LUCKY WHEEL) -->
+            <!-- ========================================================= -->
+            <div id="pane-wheel" class="tab-pane">
+                <div class="algo-info-card" style="border-left-color: #f43f5e; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 241, 242, 0.85) 100%);">
+                    <div class="algo-info-content">
+                        <h3 style="color: #be123c;"><span>🎡</span> Vòng Quay May Mắn - Chọn Ngẫu Nhiên Thuật Toán</h3>
+                        <p>Vòng quay tổng hợp đầy đủ 11 thuật toán mã hóa & giải mã. Hãy nhấn QUAY để hệ thống chọn ngẫu nhiên một thuật toán cho bạn thực hành hoặc ôn tập!</p>
+                        <div class="algo-formula" style="background: #ffe4e6; color: #be123c; border-color: #fecdd3;">11 Thuật toán: Caesar, Vigenère, Affine, Hill, Playfair, Mã Hàng, DES (Key & Block), RSA, Diffie-Hellman, Chữ ký số</div>
+                    </div>
+                </div>
+
+                <div class="card" style="border-color: #fecdd3;">
+                    <div class="card-header" style="background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);">
+                        <h4 style="color: #be123c;"><span class="header-dot" style="background: #f43f5e; box-shadow: 0 0 8px #fb7185;"></span> 🎯 Bàn Quay Thuật Toán May Mắn</h4>
+                        <div class="card-tools">
+                            <span style="font-size: 13px; font-weight: 700; color: #e11d48;" id="spinCountText">Lượt quay: 0</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="wheel-layout">
+                            <!-- Bàn quay tròn -->
+                            <div class="wheel-stage">
+                                <div class="wheel-outer-wrapper">
+                                    <div class="wheel-pointer">
+                                        <svg viewBox="0 0 38 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M19 48L3 14C-1 7 4 0 12 0H26C34 0 39 7 35 14L19 48Z" fill="url(#pointerGrad)" stroke="#ffffff" stroke-width="2"/>
+                                            <circle cx="19" cy="14" r="5" fill="#ffffff" />
+                                            <defs>
+                                                <linearGradient id="pointerGrad" x1="19" y1="0" x2="19" y2="48" gradientUnits="userSpaceOnUse">
+                                                    <stop stop-color="#ef4444" />
+                                                    <stop offset="1" stop-color="#b91c1c" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+
+                                    <div class="wheel-rim">
+                                        <canvas id="wheelCanvas" width="480" height="480"></canvas>
+                                    </div>
+
+                                    <div class="wheel-center-knob" onclick="spinLuckyWheel()" title="Nhấn để quay!">
+                                        <span class="knob-icon">🎡</span>
+                                        <span class="knob-text">QUAY</span>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-lg" style="background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4); font-size: 16px; padding: 14px 36px;" onclick="spinLuckyWheel()">
+                                    <span>🎯</span>
+                                    <span>BẮT ĐẦU QUAY NGAY</span>
+                                </button>
+                            </div>
+
+                            <!-- Cột bên: Bảng danh sách 11 thuật toán trên vòng quay -->
+                            <div>
+                                <h5 style="font-size: 15px; font-weight: 800; color: #0c4a6e; margin-bottom: 12px;">📋 11 Thuật Toán Trên Vòng Quay:</h5>
+                                
+                                <div class="wheel-rewards-list" id="wheelRewardsGrid">
+                                    <!-- Render tự động bởi JS -->
+                                </div>
+
+                                <hr style="border: none; border-top: 1.5px dashed #bae6fd; margin: 20px 0;">
+
+                                <h5 style="font-size: 14px; font-weight: 800; color: #0c4a6e; margin-bottom: 8px;">📜 Lịch Sử Các Lần Quay Gần Nhất:</h5>
+                                <div id="wheelHistoryList" style="max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
+                                    <div style="font-size: 13px; color: var(--text-light); font-style: italic;">Chưa có lượt quay nào. Hãy thử vận may của bạn!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 13. TAB GIẢI MÃ TỔNG HỢP (UNIVERSAL DECODER) -->
+            <!-- ========================================================= -->
+            <div id="pane-decoder" class="tab-pane">
+                <div class="algo-info-card">
+                    <div class="algo-info-content">
+                        <h3><span>🔍</span> Giải Mã Tổng Hợp &amp; Tự Động Nhận Diện Mật Mã</h3>
+                        <p>Chỉ cần dán chuỗi bản mã vào ô bên dưới, hệ thống sẽ tự động quét và thử nghiệm qua các hệ mật mã (Caesar, Affine, Mã Hàng, Vigenère, DES, RSA, Chữ ký số...), tự động đánh giá văn bản có nghĩa và khôi phục bản rõ chính xác nhất!</p>
+                        <div class="algo-formula">
+                            Cơ chế: Tự động phân tích thống kê · Thử nghiệm đa thuật toán · Đánh giá ngữ nghĩa tự nhiên tiếng Việt &amp; tiếng Anh
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THANH CHỌN CHẾ ĐỘ: TỰ ĐỘNG HOẶC THỦ CÔNG -->
+                <div class="decoder-mode-tabs">
+                    <button id="decModeBtnAuto" class="dec-mode-tab active" onclick="switchDecoderMode('auto')">
+                        <span>⚡</span>
+                        <span>Tự Động Nhận Diện &amp; Bẻ Khóa</span>
+                    </button>
+                    <button id="decModeBtnManual" class="dec-mode-tab" onclick="switchDecoderMode('manual')">
+                        <span>🛠️</span>
+                        <span>Giải Mã Thủ Công (Có sẵn Khóa)</span>
+                    </button>
+                </div>
+
+                <!-- ================= CHẾ ĐỘ 1: TỰ ĐỘNG HOÀN TOÀN (AUTO DETECT & CRACK) ================= -->
+                <div id="decoder_auto_container">
+                    <div class="workspace-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="header-dot"></span> 🔍 Bảng Điều Khiển Giải Mã Tự Động</h4>
+                                <div class="card-tools">
+                                    <button class="btn btn-secondary btn-sm" onclick="insertDecoderSample()">💡 Thử mẫu</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="clearAutoDecoder()">🗑️ Xóa</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">Nhập đoạn mã cần phân tích và giải mã (Ciphertext):</label>
+                                    <textarea id="auto_decoder_input" class="form-control" rows="5" placeholder="Nhập đoạn mã"></textarea>
+                                </div>
+
+                                <div class="action-buttons-group">
+                                    <button class="btn btn-primary" onclick="runAutoDecoder()">
+                                        <span>🚀</span>
+                                        <span>TỰ ĐỘNG PHÂN TÍCH &amp; GIẢI MÃ</span>
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="clearAutoDecoder()">
+                                        <span>🗑️</span>
+                                        <span>XÓA DỮ LIỆU</span>
+                                    </button>
+                                </div>
+
+                                <!-- Banner kết quả nhận diện thuật toán -->
+                                <div id="auto_detect_banner" class="auto-detect-banner" style="display:none; margin: 16px 0;">
+                                    <div class="detect-badge-icon" id="auto_detect_icon">💡</div>
+                                    <div class="detect-badge-info">
+                                        <div class="detect-title" id="auto_detected_title">Đã phát hiện thuật toán: Caesar Cipher (Khóa K = 3)</div>
+                                        <div class="detect-desc" id="auto_detected_desc">Độ tin cậy: 99.4% • Nhận diện cấu trúc ngôn ngữ tự nhiên tiếng Việt / tiếng Anh khớp chính xác!</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-top: 14px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                        <label class="form-label" style="margin-bottom: 0;">Văn bản sau khi giải mã (Plaintext):</label>
+                                        <div class="card-tools">
+                                            <button class="btn btn-secondary btn-sm" onclick="copyAutoDecoderResult()">📋 Sao chép</button>
+                                            <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('auto_decoder_output').value, 'giai_ma_tu_dong.txt')">💾 Lưu File</button>
+                                        </div>
+                                    </div>
+                                    <textarea id="auto_decoder_output" class="form-control" rows="4" readonly placeholder="Kết quả giải mã sẽ hiển thị ở đây..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terminal bên phải -->
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="terminal-dot dot-red"></span>
+                                    <span class="terminal-dot dot-yellow"></span>
+                                    <span class="terminal-dot dot-green"></span>
+                                </div>
+                                <span class="terminal-title">TERMINAL // AUTO_CIPHER_SOLVER &amp; ANALYSIS</span>
+                            </div>
+                            <div id="auto_decoder_analysis" class="analysis-terminal">Nhập bản mã vào ô bên cạnh và nhấn "TỰ ĐỘNG PHÂN TÍCH &amp; GIẢI MÃ" để hệ thống tự động thử nghiệm và trình bày các bước giải...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= CHẾ ĐỘ 2: THỦ CÔNG (MANUAL DECODER) ================= -->
+                <div id="decoder_manual_container" style="display:none;">
+                    <div class="workspace-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="header-dot"></span> ⚙️ Bảng Điều Khiển Giải Mã Thủ Công</h4>
+                                <div class="card-tools">
+                                    <button class="btn btn-secondary btn-sm" onclick="clearDecoder()">🗑️ Xóa</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">Nhập đoạn mã cần phân tích và giải mã (Ciphertext):</label>
+                                    <textarea id="decoder_input" class="form-control" rows="4" placeholder="Nhập đoạn mã"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Chọn thuật toán giải mã:</label>
+                                    <select id="decoder_cipher_type" class="decoder-select" onchange="onDecoderCipherChange()">
+                                        <option value="">— Chọn thuật toán —</option>
+                                        <optgroup label="🏛️ Mã Hóa Cổ Điển">
+                                            <option value="caesar">Caesar Cipher (Mã dịch vòng)</option>
+                                            <option value="caesar_brute">Caesar Cipher — Brute-force tất cả 26 khóa</option>
+                                            <option value="vigenere">Vigenère Cipher</option>
+                                            <option value="affine">Affine Cipher</option>
+                                            <option value="hill">Hill Cipher</option>
+                                            <option value="playfair">Playfair Cipher</option>
+                                            <option value="hang">Hệ Mã Hàng (Transposition)</option>
+                                        </optgroup>
+                                        <optgroup label="⚙️ Mã Khối Đối Xứng">
+                                            <option value="des">DES — Toàn Diện</option>
+                                        </optgroup>
+                                        <optgroup label="🔐 Khóa Công Khai">
+                                            <option value="rsa">RSA — Giải Mã Cơ Bản</option>
+                                            <option value="rsa_sig_verify">RSA — Xác Thực Chữ Ký Số</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+
+                                <!-- Các bảng tham số hiển thị động -->
+                                <div id="dec-hint-default" class="dec-param-panel">
+                                    <div class="decoder-hint-box">
+                                        <span>👆</span>
+                                        <span>Hãy chọn thuật toán ở trên để hiện các ô nhập tham số phù hợp.</span>
+                                    </div>
+                                </div>
+
+                                <div id="dec-param-caesar" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Hệ số dịch K (0–25):</label>
+                                        <input type="number" id="dec_caesar_k" class="form-control" value="3" min="0" max="25" style="max-width:160px;">
+                                    </div>
+                                    <p class="decoder-param-desc">Công thức: P = (C − K) mod 26</p>
+                                </div>
+
+                                <div id="dec-param-caesar_brute" class="dec-param-panel" style="display:none;">
+                                    <div class="decoder-hint-box">
+                                        <span>🔑</span>
+                                        <span>Sẽ thử lần lượt tất cả 26 giá trị K từ 0 đến 25 và hiển thị toàn bộ kết quả.</span>
+                                    </div>
+                                </div>
+
+                                <div id="dec-param-vigenere" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Từ khóa (Keyword):</label>
+                                        <input type="text" id="dec_vigenere_key" class="form-control" placeholder="VD: SECRET" style="max-width:280px;" oninput="this.value=this.value.toUpperCase()">
+                                    </div>
+                                    <p class="decoder-param-desc">Công thức: Pᵢ = (Cᵢ − Kᵢ) mod 26</p>
+                                </div>
+
+                                <div id="dec-param-affine" class="dec-param-panel" style="display:none;">
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label class="form-label">Hệ số a (gcd(a,26)=1):</label>
+                                            <input type="number" id="dec_affine_a" class="form-control" value="5" min="1" max="25" style="max-width:140px;">
+                                        </div>
+                                        <div class="form-col">
+                                            <label class="form-label">Hệ số b (0–25):</label>
+                                            <input type="number" id="dec_affine_b" class="form-control" value="8" min="0" max="25" style="max-width:140px;">
+                                        </div>
+                                    </div>
+                                    <p class="decoder-param-desc">Công thức: P = a⁻¹ × (C − b) mod 26</p>
+                                </div>
+
+                                <div id="dec-param-hill" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Kích thước ma trận khóa n:</label>
+                                        <select id="dec_hill_n" class="form-control" style="max-width:180px;" onchange="renderDecoderHillGrid()">
+                                            <option value="2">2×2</option>
+                                            <option value="3">3×3</option>
+                                        </select>
+                                    </div>
+                                    <div id="dec_hill_grid_wrapper" style="margin-top:10px;"></div>
+                                    <p class="decoder-param-desc">Công thức: P = K⁻¹ × C (mod 26)</p>
+                                </div>
+
+                                <div id="dec-param-playfair" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Từ khóa tạo bảng 5×5:</label>
+                                        <input type="text" id="dec_playfair_key" class="form-control" placeholder="VD: MONARCHY" style="max-width:280px;" oninput="this.value=this.value.toUpperCase().replace('J','I')">
+                                    </div>
+                                    <p class="decoder-param-desc">Hệ 5×5: I = J. Các chữ cái trùng được ngăn bởi X.</p>
+                                </div>
+
+                                <div id="dec-param-hang" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Chuỗi khóa hoán vị (các số nguyên cách nhau dấu phẩy):</label>
+                                        <input type="text" id="dec_hang_key" class="form-control" placeholder="VD: 3,1,4,2" style="max-width:280px;">
+                                    </div>
+                                    <p class="decoder-param-desc">Khóa xác định thứ tự các cột khi đọc bảng ngược.</p>
+                                </div>
+
+                                <div id="dec-param-des" class="dec-param-panel" style="display:none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Khóa DES 64-bit (16 ký tự Hex):</label>
+                                        <input type="text" id="dec_des_key" class="form-control" placeholder="VD: 133457799BBCDFF1" maxlength="16" style="max-width:320px; font-family:'JetBrains Mono',monospace;" oninput="this.value=this.value.toUpperCase()">
+                                    </div>
+                                    <p class="decoder-param-desc">Ciphertext phải ở dạng Hex (16 ký tự = 1 khối DES 64-bit).</p>
+                                </div>
+
+                                <div id="dec-param-rsa" class="dec-param-panel" style="display:none;">
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label class="form-label">Số nguyên tố p:</label>
+                                            <input type="number" id="dec_rsa_p" class="form-control" value="61" style="max-width:120px;">
+                                        </div>
+                                        <div class="form-col">
+                                            <label class="form-label">Số nguyên tố q:</label>
+                                            <input type="number" id="dec_rsa_q" class="form-control" value="53" style="max-width:120px;">
+                                        </div>
+                                        <div class="form-col">
+                                            <label class="form-label">Khóa công khai e:</label>
+                                            <input type="number" id="dec_rsa_e" class="form-control" value="17" style="max-width:120px;">
+                                        </div>
+                                    </div>
+                                    <p class="decoder-param-desc">Ciphertext là chuỗi số nguyên cách nhau dấu phẩy hoặc khoảng trắng.</p>
+                                </div>
+
+                                <div id="dec-param-rsa_sig_verify" class="dec-param-panel" style="display:none;">
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <label class="form-label">Số nguyên tố p:</label>
+                                            <input type="number" id="dec_rsasig_p" class="form-control" value="61" style="max-width:120px;">
+                                        </div>
+                                        <div class="form-col">
+                                            <label class="form-label">Số nguyên tố q:</label>
+                                            <input type="number" id="dec_rsasig_q" class="form-control" value="53" style="max-width:120px;">
+                                        </div>
+                                        <div class="form-col">
+                                            <label class="form-label">Khóa công khai e:</label>
+                                            <input type="number" id="dec_rsasig_e" class="form-control" value="17" style="max-width:120px;">
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="margin-top:10px;">
+                                        <label class="form-label">Chữ ký số (danh sách số nguyên):</label>
+                                        <input type="text" id="dec_rsasig_sig" class="form-control" placeholder="VD: 2790 853 1121" style="font-family:'JetBrains Mono',monospace;">
+                                    </div>
+                                    <p class="decoder-param-desc">Hệ thống dùng khóa công khai e để xác minh và khôi phục thông điệp gốc.</p>
+                                </div>
+
+                                <div class="action-buttons-group" style="margin-top:20px;">
+                                    <button class="btn btn-primary" onclick="runDecoder()">
+                                        <span>🔓</span>
+                                        <span>GIẢI MÃ NGAY</span>
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="clearDecoder()">
+                                        <span>🗑️</span>
+                                        <span>XÓA DỮ LIỆU</span>
+                                    </button>
+                                </div>
+
+                                <div class="form-group" style="margin-top: 14px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                        <label class="form-label" style="margin-bottom: 0;">Kết quả giải mã:</label>
+                                        <div class="card-tools">
+                                            <button class="btn btn-secondary btn-sm" onclick="copyDecoderResult()">📋 Sao chép</button>
+                                            <button class="btn btn-secondary btn-sm" onclick="saveToFile(document.getElementById('decoder_output').value, 'giai_ma_thu_cong.txt')">💾 Lưu File</button>
+                                        </div>
+                                    </div>
+                                    <textarea id="decoder_output" class="form-control" rows="4" readonly placeholder="Kết quả giải mã sẽ hiển thị ở đây..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terminal bên phải -->
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="terminal-dot dot-red"></span>
+                                    <span class="terminal-dot dot-yellow"></span>
+                                    <span class="terminal-dot dot-green"></span>
+                                </div>
+                                <span class="terminal-title">TERMINAL // MANUAL_CIPHER_DECODER</span>
+                            </div>
+                            <div id="decoder_analysis" class="analysis-terminal">Chọn thuật toán và nhấn "GIẢI MÃ NGAY" để xem phân tích chi tiết từng bước...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= CELEBRATION MODAL & CONFETTI CANVAS ================= -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <div id="celebrationOverlay" class="celebration-overlay">
+        <div class="celebration-modal">
+            <div class="celebration-badge-glow" id="celebrationIcon">🏆</div>
+            <h2>🎉 XIN CHÚC MỪNG BẠN!</h2>
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Bạn vừa quay trúng ô thuật toán:</div>
+            <div class="winner-title" id="celebrationWinnerName">Caesar Cipher</div>
+            <p id="celebrationWinnerDesc">Mã hóa dịch vòng cổ điển dựa trên độ dời K modulo 26.</p>
+            
+            <div class="celebration-actions">
+                <button class="btn btn-primary btn-lg" id="celebrationGoBtn" onclick="goToWinnerAlgorithm()">
+                    <span>🚀</span>
+                    <span>Thực Hành Thuật Toán Này Ngay</span>
+                </button>
+                <button class="btn btn-secondary btn-lg" onclick="closeCelebrationModal()">
+                    <span>🔄</span>
+                    <span>Quay Lại Lượt Khác</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/crypto-core.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
